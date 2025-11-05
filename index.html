@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NavNerds Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 🔹 Left blue gradient section */
+        .left {
+            flex: 1;
+            background: linear-gradient(to bottom, #00e3ff, #b9f7ff);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* 🔹 NavNerds logo */
+        .left .logo {
+            position: absolute;
+            top: 40px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .left .logo img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        /* 🔹 Description */
+        .left .description {
+            position: absolute;
+            width: 1200px;
+            height: 215px;
+            font-family: 'Hina Mincho', serif;
+            font-style: normal;
+            font-weight: 500;
+            font-size: 50px;
+            line-height: 92px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #000000;
+            top: var(--desc-top, 67%);
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 🔹 SVG Button (existing one) */
+        .left .svg-button {
+            position: absolute;
+            top: calc(var(--desc-top, 67%) + 18%);
+            left: 50%;
+            transform: translateX(-50%);
+            width: var(--svg-width, 500px);
+            height: var(--svg-height, 90px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* SVG fills its container */
+        .left .svg-button svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* SVG path hover effect */
+        .left .svg-button:hover svg path {
+            fill: #00e3ff;
+            transition: fill 0.3s ease;
+        }
+
+        /* 🔹 Text inside SVG */
+        .left .svg-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JejuHallasan', cursive;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 32px;
+            line-height: 28px;
+            letter-spacing: 0%;
+            color: #FFFFFF;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        /* 🔹 Right white section */
+        .right {
+            flex: 1;
+            position: relative;
+            background-image: url("imagewhite.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center 2%;
+            /* <-- ★ THIS LINE WAS CHANGED */
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* 🔹 Blue line */
+        .line {
+            position: absolute;
+            width: 100%;
+            height: 0;
+            border: 3px solid #36E3EE;
+            top: 7%;
+            left: 43%;
+            transform: translateX(-50%);
+        }
+
+        /* 🔹 Navigation */
+        .nav-links {
+            position: absolute;
+            top: 3%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 50px;
+            z-index: 20;
+        }
+
+        .nav-links a,
+        .dropbtn {
+            text-decoration: none;
+            color: #000;
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-links a:hover,
+        .dropbtn:hover {
+            color: #00e3ff;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background-color: #fff;
+            min-width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 16px;
+            color: #000;
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f2f2f2;
+            color: #00e3ff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 🔹 Middle SVG Button (between both sections) */
+        .middle-svg-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: var(--mid-svg-width, 600px);
+            height: var(--mid-svg-height, 100px);
+            z-index: 10;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .middle-svg-button svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .middle-svg-button .svg-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JejuHallasan', cursive;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 32px;
+            line-height: 28px;
+            color: #FFFFFF;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .middle-svg-button:hover svg path {
+            fill: #00e3ff;
+            transition: fill 0.3s ease;
+        }
+
+        /* ---------------------------------
+        ✅ RECTANGLE MODIFICATIONS (CSS for Positioning and Text)
+        ---------------------------------
+        */
+        .rect-1 {
+            /* Rectangle 34624212 */
+            position: absolute;
+            width: 768px;
+            height: 250px;
+            background: #1AD7E5;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            top: 365px;
+            right: 0;
+            z-index: 5;
+            /* Added for text positioning */
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            /* Push content to the right edge */
+            padding-right: 20px;
+            /* Small inner padding */
+        }
+
+        .rect-2 {
+            /* Rectangle 34624213 */
+            position: absolute;
+            width: 955px;
+            height: 250px;
+            background: #FFFFFF;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            top: 365px;
+            left: 0;
+            z-index: 5;
+            /* Added for text positioning */
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            /* Push content to the left edge */
+            padding-left: 20px;
+            /* Small inner padding */
+        }
+
+        /* Shared text styling for both split parts */
+        .rect-text {
+            /* Text properties retained from previous request */
+            font-family: 'JejuMyeongjo', serif;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 96px;
+            line-height: 96px;
+            display: flex;
+            flex-direction: column;
+            /* Allows <br> to work properly */
+            align-items: flex-start;
+            /* Resetting alignment inside the text block */
+            max-width: 600px;
+            /* Adjusted max-width for the new split lines */
+            z-index: 6;
+        }
+
+        /* Specific styles for text in blue rect (White color) */
+        .rect-1 .rect-text {
+            color: #FFFFFF;
+            text-align: right;
+            font: Regular;
+            font-style: JejuMyeongjo;
+            font-weight: 400;
+            font-size: 96px;
+
+            /* Aligns text to the central vertical line */
+        }
+
+        /* Specific styles for text in white rect (Cyan color) */
+        .rect-2 .rect-text {
+            color: #1AD7E5;
+            text-align: left;
+            font: Regular;
+            font-style: JejuMyeongjo;
+            font-weight: 400;
+            font-size: 96px;
+            /* Aligns text to the central vertical line */
+        }
+
+        /* ---------------------------------
+        END OF RECTANGLE MODIFICATIONS
+        ---------------------------------
+        */
+
+
+        /* 📱 Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .left {
+                height: 40vh;
+                width: 100%;
+            }
+
+            .right {
+                height: 60vh;
+                width: 100%;
+                background-size: contain;
+            }
+
+            .middle-svg-button {
+                --mid-svg-width: 280px;
+                --mid-svg-height: 60px;
+            }
+
+            /* Hide new rectangles on mobile */
+            .rect-1,
+            .rect-2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="left">
+
+        <div class="rect-1">
+            <div class="rect-text">Transform <br> with seam</div>
+        </div>
+
+        <div class="logo">
+            <img src="image.svg" alt="NavNerds Logo">
+        </div>
+
+        <div class="description">
+            We specialize in migrating your critical data and systems with zero downtime and maximum security, ensuring
+            your
+            business operations continue without interruption.
+        </div>
+
+        <a href="https://navnerds.com" target="_blank" class="svg-button"
+            style="--svg-width: 550px; --svg-height: 110px;">
+            <svg viewBox="0 0 461 69" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M0 22C0 9.84973 9.84974 0 22 0H439C451.15 0 461 9.84974 461 22V47C461 59.1503 451.15 69 439 69H22C9.84973 69 0 59.1503 0 47V22Z"
+                    fill="#1FCDD9" />
+            </svg>
+            <div class="svg-text">Start Your Migration Journey</div>
+        </a>
+    </div>
+
+    <a href="https://www.navnerds.com/contact-us" target="_blank" class="middle-svg-button"
+        style="--mid-svg-width: 650px; --mid-svg-height: 120px;">
+        <svg viewBox="0 0 461 69" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0 22C0 9.84973 9.84974 0 22 0H439C451.15 0 461 9.84974 461 22V47C461 59.1503 451.15 69 439 69H22C9.84973 69 0 59.1503 0 47V22Z"
+                fill="#1FCDD9" />
+        </svg>
+        <div class="svg-text">Contact Us ➜</div>
+    </a>
+
+    <div class="right">
+
+        <div class="rect-2">
+            <div class="rect-text">Your Business<br>less migration</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+
+            <div class="dropdown">
+                <button class="dropbtn">Services</button>
+                <div class="dropdown-content">
+                    <a href="#">Web Design</a>
+                    <a href="#">App Development</a>
+                    <a href="#">Cloud Migration</a>
+                </div>
+            </div>
+
+            <a href="#">Contact</a>
+        </div>
+    </div>
+</body>
+
+</html>
